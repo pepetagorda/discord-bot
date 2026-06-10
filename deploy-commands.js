@@ -14,16 +14,19 @@ const commands = [
 
 const rest = new REST({ version: '10' }).setToken(process.env.TOKEN);
 
-// COLOQUE OS IDs AQUI
 const CLIENT_ID = '1513599621945888820';
-const GUILD_ID = '1513267848720420884';
+const GUILD_ID = '1513940160956596344';
 
 (async () => {
   try {
     console.log('Registrando comandos...');
+    console.log('TOKEN carregado?', !!process.env.TOKEN);
+    console.log('Início do token:', process.env.TOKEN?.substring(0, 10));
+    console.log('CLIENT_ID:', CLIENT_ID);
+    console.log('GUILD_ID:', GUILD_ID);
 
     await rest.put(
-      Routes.applicationGuildCommands('1513599621945888820', '1513267848720420884'),
+      Routes.applicationGuildCommands(CLIENT_ID, GUILD_ID),
       { body: commands }
     );
 
